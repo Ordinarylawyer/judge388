@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- 入力を外に出さないための約束: 外部との通信（fetch・XHR・WebSocket 等）を禁止し、読み込むのはこのサイトのファイルだけにする -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>judge388 ― 法定地上権 判定アプリ（民法388条）</title>
+<meta name="description" content="土地・建物のイラストに条件を設定し、民法388条の法定地上権の成否を、条文の要件ごとに判例とともに判定します。ブラウザの中だけで動き、入力した情報をどこにも送りません。">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1 class="brand"><img src="icon-192.png" alt="" width="34" height="34">法定地上権 判定アプリ <span class="sub">judge388 ― 民法388条の要件分節による判定</span><span class="mver">v1.0.0</span></h1>
+    <p class="lead">イラストの<strong>土地</strong>・<strong>建物</strong>・<strong>抵当権の札</strong>をクリックし、時点ごとに条件を設定してください。判定結果は下に、条文の文言ごとに表示されます。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="privacy">入力した情報はこのブラウザの中だけで扱います。サーバーへの送信・保存も、サーバーからのデータの取得もしません（閉じると消えます）。</p>
+  <section class="toolbar" aria-label="判例パターン">
+    <label for="preset">判例・典型パターンを読み込む</label>
+    <select id="preset"></select>
+    <button type="button" id="reset" class="btn ghost">初期状態に戻す</button>
+    <span id="presetInfo" class="preset-info"></span>
+  </section>
+
+  <section class="workbench">
+    <div class="stage">
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div class="scene-box">
+        <svg id="scene" viewBox="0 0 560 360" role="img" aria-label="土地と建物のイラスト"></svg>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="tab-help" id="tabHelp"></p>
+    </div>
+    <div class="editor" id="editor" aria-live="polite"></div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite"></section>
+
+  <section class="cases" id="cases">
+    <h2>判例・裁判例の整理</h2>
+    <p class="muted">本アプリが判定に用いる判例の一覧です。「読込」で、その判例に対応するパターンを上の画面に設定します。要旨は裁判所ウェブサイト掲載の裁判要旨（一部は判決理由）によります。</p>
+    <div id="caseTable"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>条文：民法（明治29年法律第89号）388条・389条、民事執行法59条1項・81条、借地借家法2条1号・10条1項（e-Gov法令検索の現行法令による）。判例：裁判所ウェブサイト（courts.go.jp）掲載の裁判要旨・判決理由。大審院判例は民事判例集（民集）登載の判決により、判決要旨を原文のまま（旧字体）掲げています。</p>
+    <p>本アプリは要件の整理・検討を支援するためのもので、個別事案の結論は事実関係と判決原文に即して検討してください。</p>
+    <p>© 2026 Ordinarylawyer ／ プログラム: <a href="https://github.com/Ordinarylawyer/judge388/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> ／ <a class="repo" href="https://github.com/Ordinarylawyer/judge388" target="_blank" rel="noopener noreferrer">GitHub（ソース・判定の考え方・誤りの報告と改善の提案）</a></p>
+    <p>誤りの報告・改善の提案は、<a href="https://github.com/Ordinarylawyer/judge388/issues/new/choose" target="_blank" rel="noopener noreferrer">GitHub の Issue</a> へお寄せください。</p>
+  </div>
+</footer>
+
+<script src="js/engine/data.js"></script>
+<script src="js/engine/engine.js"></script>
+<script src="js/engine/presets.js"></script>
+<script src="js/app/main.js"></script>
+</body>
+</html>

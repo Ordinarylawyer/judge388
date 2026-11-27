@@ -1,0 +1,32 @@
+name: 誤りの報告
+description: 要件の判断・結論・判例の要旨や出典・条文などの誤りを報告する
+title: "[報告] "
+labels: ["報告"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **事件の当事者名・事件番号など、個別の事件を特定できる情報は書かないでください。** 事例を示すときは、A〜D などの架空の事例に置き換えてください。
+  - type: textarea
+    id: target
+    attributes:
+      label: 対象
+      description: 要件（①建物の存在・②同一所有者・③抵当権の設定・④所有者の分離）・総合判断・判例の要旨や出典・条文・パターン名など
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 誤りの内容と、正しいと考える内容
+      description: 設定した条件（各時点の所有者、抵当権の目的と順位、建物の状況、買受人など）と、出た結果・正しいと考える結果
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 根拠
+      description: 判例（裁判所・年月日・判例集の巻号頁）・条文・文献などと、確認した日
+  - type: input
+    id: note
+    attributes:
+      label: 補足（任意）
