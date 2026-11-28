@@ -3,7 +3,7 @@
   <rect x="40" y="40" width="1200" height="560" rx="36" fill="#F7F5F0"/>
   <image href="icon.svg" x="90" y="120" width="400" height="400"/>
   <text x="550" y="230" font-family="Noto Sans CJK JP, sans-serif" font-weight="900" font-size="62" fill="#1E3A5F">法定地上権 判定アプリ</text>
-  <text x="552" y="300" font-family="Noto Sans CJK JP, sans-serif" font-weight="700" font-size="38" fill="#4B5563">judge388 ― 民法388条を要件ごとに</text>
+  <text x="552" y="300" font-family="Noto Sans CJK JP, sans-serif" font-weight="700" font-size="38" fill="#4B5563">Judge388 ― 民法388条を要件ごとに</text>
   <g font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#1F2937">
     <text x="552" y="380">・土地・建物のイラストに条件を設定</text>
     <text x="552" y="428">・共有・物上保証・順位・再築などの判例を整理</text>
