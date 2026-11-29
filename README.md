@@ -48,7 +48,8 @@
 | `site/js/app/main.js` | 画面（イラスト・条件設定・結果表示） |
 | `tests/` | テスト（`node tests/run.mjs`。Node.js 18 以上、追加のパッケージは不要） |
 | `docs/00_設計.md` | 設計（判定の考え方・判例の整理） |
-| `tools/icon/` | アイコンの元（SVG）と SNS 用のプレビュー画像 |
+| `tools/icon/` | アイコンの元（SVG）と SNS 用のプレビュー画像（`site/og-image.png` はその複製） |
+| `.github/workflows/` | 検査（PR・ブランチへの push でテスト）と公開（main への push で `site/` を GitHub Pages に公開） |
 
 ## 誤りの報告・改善の提案
 
