@@ -14,7 +14,13 @@ for (const d of ["default-src 'self'", "connect-src 'none'", "form-action 'none'
 ok(!/unsafe-(inline|eval)/.test(csp), 'CSP に unsafe-inline／unsafe-eval が無い');
 for (const m of html.matchAll(/(?:\ssrc="([^"]+)"|<link [^>]*href="([^"]+)")/g)) { const u = m[1] || m[2]; ok(!/^(https?:)?\/\//.test(u), '外部のファイルを読まない: ' + u); }
 for (const m of html.matchAll(/<a ([^>]*)>/g)) if (/href="(https?:)?\/\//.test(m[1])) ok(/target="_blank"/.test(m[1]) && /rel="[^"]*noreferrer/.test(m[1]), '外部へのリンクは新しいタブ・参照元なし: ' + m[1]);
-ok(!/<script>/.test(html) && !/ on[a-z]+="/.test(html), 'インラインのスクリプトが無い');
+// インラインのスクリプトが無いこと：script タグ（大文字小文字・属性・閉じタグの空白を問わない）を
+// すべて取り出し、どれも src 付きで中身が空であること。イベントハンドラ属性（on〜=）も無いこと
+const scriptOpen = html.match(/<script\b/gi) || [];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)];
+ok(scriptOpen.length === scripts.length, 'script タグはすべて閉じている');
+for (const m of scripts) ok(/\ssrc\s*=\s*"[^"]+"/i.test(m[1]) && m[2].trim() === '', 'インラインのスクリプトが無い: <script' + m[1] + '>');
+ok(!/\son[a-z]+\s*=/i.test(html), 'イベントハンドラ属性（on〜=）が無い');
 // SNS 用のカード（OGP）：画像は自分の公開ページのものだけを指し、そのファイルが site/ にあること
 const ogImage = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || '';
 ok(ogImage.startsWith('https://ordinarylawyer.github.io/judge388/'), 'og:image は自分の公開ページの画像: ' + ogImage);

@@ -27,14 +27,41 @@
   const who = E.who;
 
   // ---------- 状態操作 ----------
+  // data-path（例：m1.target）を状態のキーに分解する。先頭は m1・m2・auction に限り、
+  // 各キーは英数字のみ（__proto__・constructor・prototype は拒む）。不正なら null
+  const PATH_ROOTS = ['m1', 'm2', 'auction'];
+  const hasOwn = (o, k) => o !== null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
+  function pathKeys(path) {
+    const ks = String(path).split('.');
+    if (!PATH_ROOTS.includes(ks[0])) return null;
+    for (const k of ks) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return null;
+      if (!/^[A-Za-z][A-Za-z0-9]*$/.test(k)) return null;
+    }
+    return ks;
+  }
   function getPath(path) {
-    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), st);
+    const ks = pathKeys(path);
+    if (!ks) return undefined;
+    let o = st;
+    for (const k of ks) {
+      if (!hasOwn(o, k)) return undefined;
+      o = o[k];
+    }
+    return o;
   }
   function setPath(path, val) {
-    const ks = path.split('.');
+    const ks = pathKeys(path);
+    if (!ks) return;
     let o = st;
-    for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
-    o[ks[ks.length - 1]] = val;
+    for (let i = 0; i < ks.length - 1; i++) {
+      const k = ks[i];
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype' || !hasOwn(o, k)) return;
+      o = o[k];
+    }
+    const last = ks[ks.length - 1];
+    if (last === '__proto__' || last === 'constructor' || last === 'prototype' || !hasOwn(o, last)) return;
+    o[last] = val;
   }
   function snapOf(key) { return key === 'm2' ? st.m2 : st.m1; }
 
